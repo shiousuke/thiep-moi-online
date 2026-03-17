@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thiệp mời</title>
+</head>
+<body>
+  <h1>Thiệp mời dự tiệc</h1>
+  <p>Xin mời bạn tham dự sự kiện đặc biệt!</p>
+
+  <form id="inviteForm">
+    <input type="text" name="name" placeholder="Tên của bạn" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <button type="button" onclick="submitForm('Tham dự')">Tham dự</button>
+    <button type="button" onclick="submitForm('Không tham dự')">Không tham dự</button>
+  </form>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbykDq3Wj6p-9xIy6ObVG8fZgSSRAiQ0jGM7p2gIAIWeQZco2mnzF30vxRxxBiiIyP0A/exec"; // thay bằng URL Web App
+
+    function submitForm(status) {
+      const form = document.getElementById("inviteForm");
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        status: status
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(response => alert("Cảm ơn bạn đã phản hồi!"))
+      .catch(error => alert("Có lỗi xảy ra: " + error));
+    }
+  </script>
+</body>
+</html>
